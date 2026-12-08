@@ -89,7 +89,7 @@ board_games_final <- board_games_final |>
 
 
 ```
-#Above I removed the 7 names for the negative years and 9 0's published because you cannot have a negative number or a 0 as a publication date.
+#Above I removed the publication years for 7 names for the negative years and 9 0's published because you cannot have a negative number or a 0 as a publication date. So 7 negative dates and 9 unknown dates (0). 
 
 ```{r}
 
@@ -98,6 +98,80 @@ board_games_final |>
   select(name, year_published, year_published_fixed)
 
 ```
+
+```{r}
+
+board_games_final |>
+  summarise(
+    min_weight = min(game_weight, na.rm = TRUE),
+    max_weight = max(game_weight, na.rm = TRUE),
+    avg_weight = mean(game_weight, na.rm = TRUE),
+    missing_weight = sum(is.na(game_weight))
+  )
+
+```
+#The weight looks reasonable with max of 4.8 and min of 1.
+
+
+```{r}
+
+board_games_final |>
+  summarise(
+    min_rating = min(mean_rating, na.rm = TRUE),
+    max_rating = max(mean_rating, na.rm = TRUE),
+    avg_rating = mean(mean_rating, na.rm = TRUE),
+    missing_rating = sum(is.na(mean_rating))
+  )
+
+```
+#Ratings also look reasonable. 
+
+#Question 4: Mean scores
+
+```{r}
+
+board_games_final |>
+  summarise(overall_mean_rating = mean(mean_rating))
+
+```
+#average rating across all boardgames is 6.87
+
+#extracting the names of the five most complex board games (those with highest game_weight) and finding their average mean_rating
+
+```{r}
+board_games_final |>
+  arrange(desc(game_weight)) |>
+  select(name, game_weight, mean_rating) |>
+  head(5)
+```
+#I notice that 1817 has the highest mean rating compared to the other games. Rated the best?
+
+```{r}
+board_games_final |>
+  head(5) |>
+  summarise(avg_rating_complex = mean(mean_rating))
+```
+
+#Average rating of the 5 most complex boardgames is 7.15. It's higher than the rating of the overall dataset! This surprises me because I wouldn't think that more complex board games would be typically rated as higher unless these are players who love a challenge!
+
+#Question 5: Creating a visualization
+
+```{r}
+
+boardgame_plot <- board_games_final |>
+  ggplot(aes(x = game_weight, y = mean_rating)) +
+  geom_point(color = "green") +
+  labs(
+    title = "Game Complexity and Average Ratings",
+    x = "Game Complexity (Weight)",
+    y = "Average Game Rating"
+  ) +
+  theme_bw()
+
+boardgame_plot
+
+```
+#As game complexity increases, the average game rating also increases as is evident by the graph. So the harder the game the more enjoyable it is.
 
 
 
