@@ -38,7 +38,8 @@ library(glue)
 
 system("git log -1 --oneline")
 
-#Part 1: Question 1: Importing Dataset
+#Part 1: 
+#Question 1: Importing Dataset
 ```{r}
 
 board_games <- read_csv("https://mac-stat.github.io/data/boardgamegeeks.csv")
@@ -172,6 +173,67 @@ boardgame_plot
 
 ```
 #As game complexity increases, the average game rating also increases as is evident by the graph. So the harder the game the more enjoyable it is.
+
+
+#Part 2:
+#Question 6a: Custom Function
+
+```{r}
+
+roll_dice <- function(d = 20, num_rolls = 1) {
+  sample(1:d, size = num_rolls, replace = TRUE)
+}
+
+```
+#ran this through my console and got the number 9
+#with a result of roll_dice(d = 10, num_rolls = 2), I got 1 and 5.
+
+
+#Question 6b: Modify Dice Roll
+
+```{r}
+
+roll_dice <- function(d = 20, num_rolls = 1) {
+
+  results <- sample(1:d, size = num_rolls, replace = TRUE)
+
+  if (num_rolls == 1) {
+    return(glue("You rolled a d{d} die: {results}.")) } else {
+    return(glue("You rolled a {num_rolls} d{d} dice: {paste(results, collapse = ', ')}. Sum: [total]."))
+  }
+}
+
+```
+
+#After I ran this function I got "You rolled a d20 die: 7", and after putting (d = 10, num_rolls = 2) I got "You rolled a 2 d10 dice: 6, 6. Sum: [total]" (Not sure why the sum just says: [total] without a number).
+
+#safety check
+
+```{r}
+
+if (d <= 0) {
+  stop("d must be positive!")
+}
+
+if (num_rolls <= 0) {
+  stop("num_rolls must be positive!")
+}
+
+```
+#Attempted this but keep getting an error message that d is not found...
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
