@@ -35,3 +35,14 @@ library(ggplot2)
 library(plotly)
 library(glue)
 ```
+
+system("git log -1 --oneline")
+
+#Part 1: Question 1: Importing Dataset
+```{r}
+
+board_games <- read_csv("https://mac-stat.github.io/data/boardgamegeeks.csv")
+
+```
+
+
