@@ -61,6 +61,44 @@ board_games_final <- board_games |>
   )
 ```
 
+#Question 3: Examining Variables
+
+```{r}
+
+board_games_final |>
+  dplyr::count(year_published) |>
+  dplyr::arrange(year_published)
+
+```
+
+```{r}
+
+board_games_final |>
+  filter(year_published < 0) |>
+  select(name, year_published) |>
+  arrange(year_published)
+
+```
+```{r}
+
+
+board_games_final <- board_games_final |>
+  mutate(year_published_fixed = ifelse(year_published <= 0,
+                                       NA,
+                                       year_published))
+
+
+```
+#Above I removed the 7 names for the negative years and 9 0's published because you cannot have a negative number or a 0 as a publication date.
+
+```{r}
+
+board_games_final |>
+  filter(year_published <= 0) |>
+  select(name, year_published, year_published_fixed)
+
+```
+
 
 
 
