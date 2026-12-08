@@ -44,5 +44,23 @@ system("git log -1 --oneline")
 board_games <- read_csv("https://mac-stat.github.io/data/boardgamegeeks.csv")
 
 ```
+#Question 2: Variables
+
+```{r}
+
+board_games_final <- board_games |>
+  select(
+    name,
+    year_published,
+    game_weight,
+    mean_rating,
+    num_ratings,
+    min_players,
+    max_players,
+    mfg_playtime
+  )
+```
+
+
 
 
