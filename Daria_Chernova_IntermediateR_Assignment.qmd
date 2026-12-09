@@ -223,15 +223,56 @@ if (num_rolls <= 0) {
 #Attempted this but keep getting an error message that d is not found...
 
 
+#Question 7: Quadratic Formula
+
+```{r}
+num_sols <- function(a, b, c) {
+
+  discriminant <- b^2 - 4*a*c
+
+  if (discriminant < 0) {
+    return("No real solutions")
+  } else if (discriminant == 0) {
+    return("One real solution")
+  } else {
+    return("Two real solutions")
+  }
+}
+```
+#discriminant and solutions included for both Questions 7 and 7a
+
+```{r}
+num_sols(1, 2, 1)
+```
+
+#After including numbers in the num_sols function it gives me an output of "One real solution".
 
 
+#Question 7b: Writing function that applies quadratic formula
 
+```{r}
+quad_solve <- function(a, b, c) {
 
+  if (a == 0) {
+    stop("a cannot equal zero!")
+  }
 
+  discriminant <- 
+x1 <- (-b + sqrt(discriminant)) / (2*a)
+  
+if (discriminant < 0) {
+  return("No real solutions")
+} else if (discriminant == 0) {
+  x <- (-b + discriminant) / (2*a)
+  return(x)
+}
+}
+```
 
-
-
-
+```{r}
+quad_solve(1, 2, 1)
+```
+#Once again getting an error when I try to use use quad_solve to get the equation...
 
 
 
