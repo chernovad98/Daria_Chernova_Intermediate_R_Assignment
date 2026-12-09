@@ -272,9 +272,58 @@ if (discriminant < 0) {
 ```{r}
 quad_solve(1, 2, 1)
 ```
-#Once again getting an error when I try to use use quad_solve to get the equation...
+#I am getting an error when I try to use use quad_solve to get the equation...
 
+#Question 8a: Collatz Function
 
+```{r}
+n <- 37
+steps <- 0
+
+while (n != 1) {
+  if (n %% 2 == 0) {
+    n <- n / 2
+  } else {
+    n <- 3 * n + 1
+  }
+
+  steps <- steps + 1
+}
+
+steps
+```
+#It takes 21 steps to reach 1.
+
+#Question 8b: Collatz Function continued...
+
+```{r}
+collatz_steps <- function(n) {
+
+  steps <- 0
+  values <- c(n)
+
+  while (n != 1) {
+    if (n %% 2 == 0) {
+      n <- n / 2
+    } else {
+      n <- 3 * n + 1
+    }
+
+    steps <- steps + 1
+    values <- c(values, n)
+  }
+  
+  list(steps = steps, sequence = values)
+
+}
+```
+
+```{r}
+
+collatz_steps(37)
+
+```
+#21 sequences for 37 steps
 
 
 
