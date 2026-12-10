@@ -179,6 +179,14 @@ roll_dice <- function(d = 20, num_rolls = 1) {
 
 ```{r}
 roll_dice <- function(d = 20, num_rolls = 1) {
+  
+  if (d <= 0) {
+  stop("d must be positive!")
+}
+
+if (num_rolls <= 0) {
+  stop("num_rolls must be positive!")
+}
 
   results <- sample(1:d, size = num_rolls, replace = TRUE)
 
@@ -192,16 +200,6 @@ roll_dice <- function(d = 20, num_rolls = 1) {
 #After I ran this function I got "You rolled a d20 die: 7", and after putting (d = 10, num_rolls = 2) I got "You rolled a 2 d10 dice: 6, 6. Sum: \[total\]" (Not sure why the sum just says: \[total\] without a number).
 
 #safety check
-
-```{r}
-if (d <= 0) {
-  stop("d must be positive!")
-}
-
-if (num_rolls <= 0) {
-  stop("num_rolls must be positive!")
-}
-```
 
 #Attempted this but keep getting an error message that d is not found...
 
@@ -239,9 +237,8 @@ quad_solve <- function(a, b, c) {
     stop("a cannot equal zero!")
   }
 
-  discriminant <- 
-x1 <- (-b + sqrt(discriminant)) / (2*a)
-  
+  discriminant <- b^2 - 4*a*c
+
 if (discriminant < 0) {
   return("No real solutions")
 } else if (discriminant == 0) {
@@ -255,7 +252,7 @@ if (discriminant < 0) {
 quad_solve(1, 2, 1)
 ```
 
-#I am getting an error when I try to use use quad_solve to get the equation...
+#I got -1 but don't think this is the right answer and I am not sure where I went wrong.
 
 #Question 8a: Collatz Function
 
@@ -384,3 +381,4 @@ undebug(average_all)
 ```
 
 #Part 3: Github and Quarto
+#Completed throughout and rendered.
