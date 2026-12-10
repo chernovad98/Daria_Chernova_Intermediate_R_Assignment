@@ -38,17 +38,15 @@ library(glue)
 
 system("git log -1 --oneline")
 
-#Part 1: 
-#Question 1: Importing Dataset
+#Part 1: #Question 1: Importing Dataset
+
 ```{r}
-
 board_games <- read_csv("https://mac-stat.github.io/data/boardgamegeeks.csv")
-
 ```
+
 #Question 2: Variables
 
 ```{r}
-
 board_games_final <- board_games |>
   select(
     name,
@@ -65,43 +63,34 @@ board_games_final <- board_games |>
 #Question 3: Examining Variables
 
 ```{r}
-
 board_games_final |>
   dplyr::count(year_published) |>
   dplyr::arrange(year_published)
-
 ```
 
 ```{r}
-
 board_games_final |>
   filter(year_published < 0) |>
   select(name, year_published) |>
   arrange(year_published)
-
 ```
+
 ```{r}
-
-
 board_games_final <- board_games_final |>
   mutate(year_published_fixed = ifelse(year_published <= 0,
                                        NA,
                                        year_published))
-
-
 ```
-#Above I removed the publication years for 7 names for the negative years and 9 0's published because you cannot have a negative number or a 0 as a publication date. So 7 negative dates and 9 unknown dates (0). 
+
+#Above I removed the publication years for 7 names for the negative years and 9 0's published because you cannot have a negative number or a 0 as a publication date. So 7 negative dates and 9 unknown dates (0).
 
 ```{r}
-
 board_games_final |>
   filter(year_published <= 0) |>
   select(name, year_published, year_published_fixed)
-
 ```
 
 ```{r}
-
 board_games_final |>
   summarise(
     min_weight = min(game_weight, na.rm = TRUE),
@@ -109,13 +98,11 @@ board_games_final |>
     avg_weight = mean(game_weight, na.rm = TRUE),
     missing_weight = sum(is.na(game_weight))
   )
-
 ```
+
 #The weight looks reasonable with max of 4.8 and min of 1.
 
-
 ```{r}
-
 board_games_final |>
   summarise(
     min_rating = min(mean_rating, na.rm = TRUE),
@@ -123,18 +110,17 @@ board_games_final |>
     avg_rating = mean(mean_rating, na.rm = TRUE),
     missing_rating = sum(is.na(mean_rating))
   )
-
 ```
-#Ratings also look reasonable. 
+
+#Ratings also look reasonable.
 
 #Question 4: Mean scores
 
 ```{r}
-
 board_games_final |>
   summarise(overall_mean_rating = mean(mean_rating))
-
 ```
+
 #average rating across all boardgames is 6.87
 
 #extracting the names of the five most complex board games (those with highest game_weight) and finding their average mean_rating
@@ -145,6 +131,7 @@ board_games_final |>
   select(name, game_weight, mean_rating) |>
   head(5)
 ```
+
 #I notice that 1817 has the highest mean rating compared to the other games. Rated the best?
 
 ```{r}
@@ -158,6 +145,8 @@ board_games_final |>
 #Question 5: Creating a visualization
 
 ```{r}
+#| label: fig-boardgame-rating
+#| fig-cap: "Relationship Between Board Game Complexity and Average Ratings"
 
 boardgame_plot <- board_games_final |>
   ggplot(aes(x = game_weight, y = mean_rating)) +
@@ -169,30 +158,26 @@ boardgame_plot <- board_games_final |>
   ) +
   theme_bw()
 
-boardgame_plot
-
+ggplotly(boardgame_plot)
 ```
-#As game complexity increases, the average game rating also increases as is evident by the graph. So the harder the game the more enjoyable it is.
 
+As shown in @fig-boardgame-rating, as game complexity increases, the average game rating also increases as is evident by the graph. So the harder the game the more enjoyable it is.
 
-#Part 2:
-#Question 6a: Custom Function
+#Following instructions in Part 3 of the assignment I made the plot interactive.
+
+#Part 2: #Question 6a: Custom Function
 
 ```{r}
-
 roll_dice <- function(d = 20, num_rolls = 1) {
   sample(1:d, size = num_rolls, replace = TRUE)
 }
-
 ```
-#ran this through my console and got the number 9
-#with a result of roll_dice(d = 10, num_rolls = 2), I got 1 and 5.
 
+#ran this through my console and got the number 9 #with a result of roll_dice(d = 10, num_rolls = 2), I got 1 and 5.
 
 #Question 6b: Modify Dice Roll
 
 ```{r}
-
 roll_dice <- function(d = 20, num_rolls = 1) {
 
   results <- sample(1:d, size = num_rolls, replace = TRUE)
@@ -202,15 +187,13 @@ roll_dice <- function(d = 20, num_rolls = 1) {
     return(glue("You rolled a {num_rolls} d{d} dice: {paste(results, collapse = ', ')}. Sum: [total]."))
   }
 }
-
 ```
 
-#After I ran this function I got "You rolled a d20 die: 7", and after putting (d = 10, num_rolls = 2) I got "You rolled a 2 d10 dice: 6, 6. Sum: [total]" (Not sure why the sum just says: [total] without a number).
+#After I ran this function I got "You rolled a d20 die: 7", and after putting (d = 10, num_rolls = 2) I got "You rolled a 2 d10 dice: 6, 6. Sum: \[total\]" (Not sure why the sum just says: \[total\] without a number).
 
 #safety check
 
 ```{r}
-
 if (d <= 0) {
   stop("d must be positive!")
 }
@@ -218,10 +201,9 @@ if (d <= 0) {
 if (num_rolls <= 0) {
   stop("num_rolls must be positive!")
 }
-
 ```
-#Attempted this but keep getting an error message that d is not found...
 
+#Attempted this but keep getting an error message that d is not found...
 
 #Question 7: Quadratic Formula
 
@@ -239,6 +221,7 @@ num_sols <- function(a, b, c) {
   }
 }
 ```
+
 #discriminant and solutions included for both Questions 7 and 7a
 
 ```{r}
@@ -246,7 +229,6 @@ num_sols(1, 2, 1)
 ```
 
 #After including numbers in the num_sols function it gives me an output of "One real solution".
-
 
 #Question 7b: Writing function that applies quadratic formula
 
@@ -272,6 +254,7 @@ if (discriminant < 0) {
 ```{r}
 quad_solve(1, 2, 1)
 ```
+
 #I am getting an error when I try to use use quad_solve to get the equation...
 
 #Question 8a: Collatz Function
@@ -292,6 +275,7 @@ while (n != 1) {
 
 steps
 ```
+
 #It takes 21 steps to reach 1.
 
 #Question 8b: Collatz Function continued...
@@ -319,12 +303,10 @@ collatz_steps <- function(n) {
 ```
 
 ```{r}
-
 collatz_steps(37)
-
 ```
-#21 sequences for 37 steps
 
+#21 sequences for 37 steps
 
 #Question 9a: Average scores per participant
 
@@ -342,9 +324,7 @@ scores
 ```
 
 ```{r}
-
 apply(scores, 1, mean)
-
 ```
 
 #Question 9b: Average scores per subject
@@ -386,6 +366,7 @@ mean(1:8)
 ```{r}
 average_all(x, y, z)
 ```
+
 #The warnings I received, because the vectors are of different lengths
 
 ```{r}
@@ -395,9 +376,11 @@ debug(average_all)
 ```{r}
 average_all(x, y, z)
 ```
-#The debug function confused me but I think the issue is in the n <- length(x + y + z)? It calculates the NA vales while we need to get rid of them? Adds them separately, but should be combined?
+
+#The debug function confused me but I think the issue is in the n \<- length(x + y + z)? It calculates the NA vales while we need to get rid of them? Adds them separately, but should be combined?
 
 ```{r}
 undebug(average_all)
 ```
 
+#Part 3: Github and Quarto
